@@ -1,0 +1,257 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>TS15取説くん</title>
+<meta name="claude:search" content="トータルステーションTS15（Viva）の現場用取扱説明アプリ「TS15取説くん」。章を選び、器械画面の写真付き手順を1枚ずつスワイプして確認する。据付、ジョブ作成、放射観測、対回観測、杭打ち、USB出力、ショートカット登録を収録。スマホ向けのマニュアル・操作ガイド。">
+<meta name="theme-color" content="#5d8a3a">
+<link rel="manifest" href="manifest.json">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="TS15取説くん">
+<link href="https://fonts.googleapis.com/css2?family=Zen+Kaku+Gothic+New:wght@500;700;900&display=swap" rel="stylesheet">
+<style>
+/* VOICE: 現場で手袋のまま使える、落ち着いた実用手帳
+   IDEA: TS15本体のパネル。グリーンの筐体、赤い十字キー、白いキーボード
+   PICTURE: 各手順の器械写真を画面いっぱいに
+   COLOUR/TYPE: 筐体グリーン #5d8a3a、十字キーの赤 #d0263a、白／夜は深緑。Zen Kaku Gothic New
+   LAYOUT: ホーム=章カード一覧、章=横スワイプの手順カード＋下部の前後ボタン */
+:root{color-scheme:light dark;--bg:light-dark(#f4f6f0,#0f1510);--card:light-dark(#fff,#18211a);--ink:light-dark(#18200f,#e8eee2);--mut:light-dark(#5b6652,#9aa892);--g:#5d8a3a;--gd:light-dark(#46702a,#7fb25a);--r:#d0263a;--line:light-dark(#dfe5d6,#2a372b)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html,body{height:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 "Zen Kaku Gothic New",system-ui,sans-serif;overflow-x:clip;-webkit-tap-highlight-color:transparent}
+button{font:inherit;color:inherit}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
+</style>
+</head>
+<body>
+<style>
+.top{position:sticky;top:0;z-index:5;background:var(--g);color:#fff;display:flex;align-items:center;gap:8px;padding:10px 12px;min-height:56px}
+.top h1{margin:0;font-size:19px;font-weight:900;line-height:1.2;flex:1;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.ib{width:44px;height:44px;border:0;border-radius:12px;background:rgba(255,255,255,.16);display:grid;place-items:center;cursor:pointer;flex:none}
+.ib svg{width:22px;height:22px}
+.ib[hidden]{display:none}
+.ib:focus-visible,.nb:focus-visible,.ch:focus-visible{outline:3px solid var(--r);outline-offset:2px}
+</style>
+<header class="top">
+  <button class="ib" id="back" hidden aria-label="目次へ戻る"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></svg></button>
+  <h1 id="ttl">TS15取説くん</h1>
+</header>
+
+<style>
+.home{max-width:760px;margin:0 auto;padding:16px 14px 40px}
+.hero{background:var(--g);color:#fff;border-radius:20px;padding:18px 18px 16px;position:relative;overflow:hidden;margin-bottom:16px}
+.hero h2{margin:0 0 4px;font-size:clamp(26px,7vw,36px);line-height:1.1;font-weight:900}
+.hero p{margin:0;font-size:15px;opacity:.92;max-width:30em}
+.hero .keys{position:absolute;right:-18px;bottom:-22px;width:120px;height:120px;opacity:.9}
+.hero .txt{position:relative;padding-right:90px}
+.flow{display:flex;flex-wrap:wrap;gap:6px;margin-top:12px;position:relative;padding-right:96px}
+.flow a{background:rgba(255,255,255,.2);color:#fff;text-decoration:none;border-radius:999px;padding:0 14px;min-height:36px;display:inline-flex;align-items:center;font-size:14px;font-weight:700;border:1px solid rgba(255,255,255,.35)}
+.flow a::after{content:"›";margin-left:5px;opacity:.8}
+.flow a:active{background:rgba(255,255,255,.4)}
+.flow a:focus-visible{outline:3px solid #fff;outline-offset:2px}
+.list{display:grid;gap:10px}
+.ch{display:flex;align-items:center;gap:12px;width:100%;text-align:left;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:12px;cursor:pointer;min-height:76px}
+.ch img{width:76px;height:54px;object-fit:cover;border-radius:8px;flex:none;background:var(--line)}
+.ch b{display:block;font-size:17px;line-height:1.3}
+.ch small{display:block;color:var(--mut);font-size:13px;line-height:1.4;margin-top:2px}
+.ch .n{font-size:13px;color:var(--gd);font-weight:900}
+.ch .go{margin-left:auto;color:var(--mut);flex:none}
+.warn{margin-top:16px;border-left:5px solid var(--r);background:var(--card);border-radius:12px;padding:12px 14px;font-size:15px}
+.warn b{color:var(--r)}
+.warn ul{margin:6px 0 0;padding-left:1.2em}
+.alert{display:flex;gap:12px;align-items:center;background:var(--r);color:#fff;border-radius:16px;padding:14px 16px;margin:0 0 16px;box-shadow:0 4px 0 #8f1424;animation:pulse 2.4s ease-in-out infinite}
+.alert svg{width:44px;height:44px;flex:none}
+.alert b{display:block;font-size:clamp(19px,5.4vw,24px);line-height:1.25;font-weight:900}
+.alert span{display:block;font-size:15px;font-weight:700;margin-top:2px}
+.alert .key{color:var(--ink)}
+@keyframes pulse{50%{box-shadow:0 4px 0 #8f1424,0 0 0 6px rgba(208,38,58,.25)}}
+.foot{color:var(--mut);font-size:13px;margin-top:14px}
+</style>
+<main id="home" class="home">
+  <section class="hero">
+    <svg class="keys" viewBox="0 0 120 120" aria-hidden="true"><circle cx="60" cy="60" r="56" fill="#d0263a"/><circle cx="60" cy="60" r="56" fill="none" stroke="#fff" stroke-opacity=".35" stroke-width="3"/><circle cx="60" cy="60" r="20" fill="#b51d30"/><circle cx="60" cy="60" r="20" fill="none" stroke="#fff" stroke-width="2.5"/><text x="60" y="66" text-anchor="middle" font-size="16" font-weight="900" fill="#fff" font-family="sans-serif">OK</text><path d="M60 12l9 12H51zM60 108l9-12H51zM12 60l12-9v18zM108 60l-12-9v18z" fill="#fff"/></svg>
+    <div class="txt">
+      <h2>TS15取説くん</h2>
+      <p>据付から観測・杭打ち・USB出力まで、器械画面の写真で1手順ずつ確認できます。</p>
+    </div>
+    <nav class="flow" aria-label="作業へ移動"><a href="#setup">据付</a><a href="#job">ジョブ作成</a><a href="#housha">放射観測</a><a href="#taikai">対回観測</a><a href="#usb">USB保存</a><a href="#folder">USBフォルダ</a><a href="#kui">杭打ち</a><a href="#hotkey">ショートカット登録</a></nav>
+  </section>
+  <div class="alert" role="note">
+    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2L1 21h22z" fill="#fff"/><path d="M12 9v5" stroke="#d0263a" stroke-width="2.6" stroke-linecap="round"/><circle cx="12" cy="17.5" r="1.4" fill="#d0263a"/></svg>
+    <div><b>観測後は必ず「終り」<span class="key" style="display:inline-block;margin:0 2px">F4</span></b><span>押さないとデータが保存されません！</span></div>
+  </div>
+  <div class="list" id="list"></div>
+  <div class="warn">
+    <b>現場でよく忘れること</b>
+    <ul>
+      <li>観測後は必ず「終り」（F4）。押さないとデータが保存されません。</li>
+      <li>対回観測のジョブは放射観測と分ける。</li>
+      <li>杭打ちの座標は事前にジョブへ入れておく。</li>
+    </ul>
+  </div>
+  <p class="foot">画面下の「OK」「確定」「登録」は真下のF1キー。選択肢の切替は十字キーの右（▶）。写真はタップで拡大できます。</p>
+</main>
+
+<style>
+.view{display:none;flex-direction:column;height:calc(100dvh - 56px)}
+.view.on{display:flex}
+.bar{display:flex;gap:4px;padding:8px 12px 0;max-width:900px;margin:0 auto;width:100%}
+.bar i{flex:1;height:5px;border-radius:3px;background:var(--line)}
+.bar i.d{background:var(--gd)}
+.track{flex:1;display:flex;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;overscroll-behavior-x:contain}
+.track::-webkit-scrollbar{display:none}
+.step{flex:0 0 100%;scroll-snap-align:start;overflow-y:auto;padding:12px 14px 20px}
+.step .in{max-width:760px;margin:0 auto}
+.ph{display:block;width:100%;padding:0;border:0;background:#222;border-radius:14px;overflow:hidden;cursor:zoom-in}
+.ph img{display:block;width:100%;height:auto;aspect-ratio:1250/880;object-fit:contain;background:#ddd}
+.step .k{color:var(--gd);font-weight:900;font-size:14px;margin:12px 0 0}
+.step h2{margin:2px 0 6px;font-size:clamp(21px,5.6vw,27px);line-height:1.25;text-wrap:balance}
+.step p{margin:0 0 8px;font-size:17px}
+.note{border-left:5px solid var(--r);background:var(--card);border-radius:10px;padding:10px 12px;font-weight:700;margin-top:8px}
+.note:not(.tip){background:var(--r);color:#fff;border-color:#8f1424;font-size:18px}
+.note.tip{border-color:var(--g);font-weight:500}
+.key{display:inline-block;background:var(--card);border:1px solid var(--line);border-bottom-width:3px;border-radius:7px;padding:0 7px;font-weight:700;font-size:15px;white-space:nowrap}
+.nav{display:flex;gap:10px;padding:10px 12px calc(10px + env(safe-area-inset-bottom));border-top:1px solid var(--line);background:var(--card)}
+.nb{flex:1;min-height:52px;border-radius:14px;border:2px solid var(--g);background:transparent;font-weight:900;font-size:17px;cursor:pointer}
+.nb.p{background:var(--g);color:#fff}
+.nb:disabled{opacity:.35;cursor:default}
+.cnt{align-self:center;font-weight:900;font-size:15px;color:var(--mut);min-width:54px;text-align:center}
+</style>
+<section id="view" class="view" aria-live="polite">
+  <div class="bar" id="bar"></div>
+  <div class="track" id="track"></div>
+  <nav class="nav">
+    <button class="nb" id="prev">‹ 前へ</button>
+    <span class="cnt" id="cnt"></span>
+    <button class="nb p" id="next">次へ ›</button>
+  </nav>
+</section>
+
+<style>
+.lb{position:fixed;inset:0;z-index:20;background:rgba(0,0,0,.92);display:none;overflow:auto}
+.lb.on{display:block}
+.lb img{display:block;width:180%;max-width:none;margin:auto}
+@media(min-width:900px){.lb img{width:100%;max-width:1250px}}
+.lb button{position:fixed;top:12px;right:12px;width:48px;height:48px;border-radius:50%;border:0;background:#fff;color:#000;font-size:26px;font-weight:900;cursor:pointer}
+.lb p{position:fixed;bottom:12px;left:0;right:0;text-align:center;color:#fff;font-size:13px;margin:0;pointer-events:none}
+</style>
+<div class="lb" id="lb" role="dialog" aria-label="写真の拡大"><img id="lbi" alt=""><button id="lbx" aria-label="閉じる">×</button><p>横にスクロールして見られます</p></div>
+
+<script>
+{
+const F1='<span class="key">F1</span>';
+const K=s=>'<span class="key">'+s+'</span>';
+const C=[
+{id:'setup',t:'電源ONから器械据付',s:'すべての作業で最初に行う',steps:[
+['電源を入れる','十字キー左下の電源キーを押します。電源OFFも同じキーです。','s1-1'],
+['「器械設定」を選ぶ','トップページで「器械設定」を選択し、'+F1+'（OK）を押します。','s1-2'],
+['「TPS設定」を選ぶ','「TPS設定」を選択し、'+F1+'（OK）を押します。','s1-3'],
+['「気泡管とコンペンセイタ」を選ぶ','「気泡管とコンペンセイタ」を選択し、'+F1+'（OK）を押します。','s1-4'],
+['求心・整準して完了','レーザー求心が出るので、求心・整準を行います。気泡が中央に入ったら'+F1+'（OK）で据付完了です。','s1-5','ここまでは放射観測・対回観測・杭打ちとも同じ作業です。','tip']]},
+{id:'job',t:'新規ジョブ作成・SIMA入力',s:'データの保管場所を作る／座標を取り込む',steps:[
+['「ジョブとデータ」を選ぶ','据付が終わったら、データの保管場所となるジョブを作ります。トップページで「ジョブとデータ」を選択し、'+F1+'（OK）。','s2-1'],
+['「新規ジョブ」を選ぶ','「新規ジョブ」を選択し、'+F1+'（OK）を押します。','s2-2'],
+['名前と保存場所を入れて登録','名前に日付等の数字を入力します（例：11月01日→「1101」）。デバイスで保存場所（SDカード等）を選び、'+F1+'（登録）。','s2-3'],
+['「データの出力とコピー」を選ぶ','ここからはSIMAデータをジョブに入れる手順です（杭打ち等で必要）。「ジョブとデータ」画面で「データの出力とコピー」を選択し、'+F1+'（OK）。','s2-4','SIMAデータは先にUSBの「Data」フォルダへ入れておきます。','tip'],
+['「座標入出力」を選ぶ','「座標入出力」を選択し、'+F1+'（OK）を押します。','s2-5'],
+['「座標入力」を選ぶ','「座標入力」を選択し、'+F1+'（OK）を押します。','s2-6'],
+['ファイルと取込先ジョブを指定','デバイスを「USB」にし、座標データファイルでUSB内のSIMAデータを選びます。転送先ジョブに先ほど作ったジョブを指定し、'+F1+'（確定）。','s2-7']]},
+{id:'housha',t:'放射観測',s:'放射対回観測プログラムで放射',steps:[
+['「測定プログラム」を選ぶ','トップページで「測定プログラム」を選択し、'+F1+'（OK）。','s3-01'],
+['「測定応用」を選ぶ','「測定応用」を選択し、'+F1+'（OK）。放射・対回観測ともに必要な操作です。','s3-02'],
+['「放射対回観測」を選ぶ','「放射対回観測」を選択し、'+F1+'（OK）。放射・対回観測ともに必要な操作です。','s3-03'],
+['ジョブを確認する','作業設定ウィザードで使うジョブを確認し、'+F1+'（確定）。縮尺係数・気温は後の画面で入力します。','s3-04'],
+['観測方法を「放射」にする','観測方法が「放射」になっていることを確認し、'+F1+'（確定）。','s3-05'],
+['「4級」になっていたら','2対回観測（4級）の表示になっている場合は、観測方法の欄で十字キーの右（▶）を押して「放射」に戻します。','s3-06'],
+['制限値を入力する','距離セット内・距離セット間などの制限値を入力し、'+F1+'（確定）。','s3-07'],
+['気温・天候等を入力する','気温・気圧・天候・風力を入力し、'+F1+'（確定）。','s3-08'],
+['器械高を測る','器械の側面にある器械高の目印（横線）から測点までの高さを測ります。','s3-09'],
+['器械高の目印','反対側から見た器械高の目印です。','s3-10'],
+['器械点を設定する','観測者名・器械点名・器械高を入力し、'+F1+'（確定）。','s3-11'],
+['後視点を設定する','後視点名・プリズム高・プリズムタイプを入力・選択し、後視点を視準して'+F1+'（確定）。','s3-12'],
+['後視点の水平角を入力','水平角を入力します。<br>放射 → <b>0°00′00″</b>　2対回 → <b>0°01′00″</b><br>'+F1+'（確定）で後視点の測距が始まります。','s3-13'],
+['前視点を観測して「終り」','前視点名・プリズム高・プリズムタイプを入力します（0mm、ノンプリズム等を選択可）。'+F1+'（オール）で測距と記録を一度に行えます。観測が終わったら'+K('F4')+'（終り）。','s3-14','「終り」を押さないとデータが保存されません！','warn']]},
+{id:'taikai',t:'対回観測（2対回）',s:'ジョブは放射と分ける・正反を観測',steps:[
+['「測定応用」を選ぶ','トップページで「測定プログラム」を選んだ後、「測定応用」を選択し'+F1+'（OK）。続けて「放射対回観測」を選びます（放射観測の手順1〜3と同じ）。','s4-01'],
+['ジョブを確認する','作業設定ウィザードでジョブを確認し、'+F1+'（確定）。縮尺係数・気温は後で入力します。','s4-02','ジョブは放射観測と別にすること。','warn'],
+['観測方法を「4級」にする','観測方法を「4級」にし、水平対回数が「2対回」になっていることを確認して'+F1+'（確定）。','s4-03'],
+['制限値を確認する','倍角差・観測差・高度定数差・距離の制限値が表示されます。必要なら変更して'+F1+'（確定）。','s4-04'],
+['気温等を入力する','気温・気圧・天候・風力を入力し、'+F1+'（確定）。','s4-05'],
+['器械点を設定する','観測者名・器械点名・器械高を入力し、'+F1+'（確定）。','s4-06'],
+['後視点を設定する','後視点名・プリズム高・プリズムタイプを入力し、後視点を視準して'+F1+'（確定）。','s4-07'],
+['後視点の水平角を入力','水平角に <b>0°01′00″</b> を入力します。'+F1+'（確定）で後視点の測距が始まります。','s4-08'],
+['前視点を観測する（正）','前視点名・プリズム高・プリズムタイプを入力します。'+F1+'（オール）で測距と記録を一度に行えます。','s4-09'],
+['「反」観測に切り替える','前視点の「正」観測が終わったら、'+K('F5')+'（I↔II）を押します。','s4-10'],
+['反転の確認に「ハイ」','「望遠鏡を反転します」と確認が出るので、'+K('F6')+'（ハイ）を押します。','s4-11'],
+['もう一度「ハイ」','対回ごとに同じ確認が出ます。'+K('F6')+'（ハイ）を押します。','s4-12'],
+['結果を確認して記録','2対回観測が終わると、倍角差・観測差などの結果が表示されます。すべてOKなら'+F1+'（記録）。','s4-13','制限外の場合は「再測」で測り直します。','warn']]},
+{id:'usb',t:'観測データのUSB保存',s:'手簿出力でUSBへ書き出す',steps:[
+['「データの出力とコピー」を選ぶ','トップページの「ジョブとデータ」を'+F1+'（OK）で開き、「データの出力とコピー」を選択して'+F1+'（OK）。','s5-1'],
+['「手簿出力」を選ぶ','「手簿出力」を選択し、'+F1+'（OK）。','s5-2'],
+['出力内容を指定して確定','観測データの入ったジョブ、出力先デバイス（USB）、ファイル名を入力し、'+F1+'（確定）で変換が始まります。','s5-3','出力したファイルはUSBの「Data」フォルダに入ります。','tip']]},
+{id:'folder',t:'USB内のフォルダ構成',s:'使うのは「Data」フォルダ',steps:[
+['「Data」フォルダを使う','空のUSBを器械に接続すると、Code・Config・Convert・Data・DBX・Download・Gps・Gsi・System のフォルダが自動で作られます。','s6-1','SIMAを取り込むときは「Data」に入れておく。観測データの出力先も「Data」。','tip']]},
+{id:'kui',t:'杭打ち',s:'器械設置→杭打ちプログラム',steps:[
+['「測定プログラム」を選ぶ','トップページで「測定プログラム」を選択し、'+F1+'（OK）。','s7-01','器械点・後視点・杭打ち点の座標は、事前にジョブへ入れておきます。','warn'],
+['「器械設置」を選ぶ','「器械設置」を選択し、'+F1+'（OK）。','s7-02'],
+['「既知後視座標」を選ぶ','設置方法で「既知後視座標」を選択し、'+F1+'（OK）。後方交会などに切り替えるときは十字キーの右（▶）。','s7-03'],
+['ジョブ・器械点・器械高を入力','ジョブ、器械点、器械高（3次元の場合）を入力します。続けて縮尺係数を入れるため'+K('F4')+'（スケール）を押します。','s7-04'],
+['縮尺係数を入力','縮尺係数を入力し、'+F1+'（OK）。','s7-05'],
+['後視点を入力して「セット」','後視点名を入力します。十字キーの右（▶）で測点を検索できます。後視点を視準して'+F1+'（セット）。','s7-06','ここまでで器械点・後視点の設定は完了です。','tip'],
+['「杭打ち」を選ぶ','測定プログラム画面で「杭打ち」を選択し、'+F1+'（OK）。','s7-07'],
+['ジョブを選ぶ','杭打ちに使う座標が入っているジョブを選択し、'+F1+'（確定）。','s7-08'],
+['杭打ち点を選ぶ','杭打ちしたい測点を選択し、'+K('Fn')+'キーを押します。','s7-09'],
+['「2D移動」を押す',K('F3')+'（2D移動）を押します。3次元で行う場合は隣の「3D移動」。','s7-10'],
+['ミラーを測距','ミラーを視準し、'+K('F2')+'（測距）を押します。','s7-11'],
+['差を見て杭打ち点を探す','杭打ち点と測距した点の差が矢印と数値で表示されます。ミラーを動かして測距を繰り返し、杭打ち点を探ります。','s7-12']]},
+{id:'hotkey',t:'ショートカット登録',s:'F7〜F12によく使う機能を登録',steps:[
+['「ユーザー」を選ぶ','トップページで「ユーザー」を選択し、'+F1+'（OK）。','s8-1'],
+['「作業設定」を選ぶ','「作業設定」を選択し、'+F1+'（OK）。','s8-2'],
+['「ホットキーとお気に入り」を選ぶ','「ホットキーとお気に入り」を選択し、'+F1+'（OK）。','s8-3'],
+['F7〜F12に機能を割り当てる','各キーの欄で機能を選び、'+F1+'（OK）。写真の例：F7 ガイドライト／F8 水平角=0／F9 電子気泡管とレーザー求心／F10 レーザーポインタ／F11 ATR自動視準／F12 EDMプリズム切替。','s8-4']]}
+];
+const $=id=>document.getElementById(id);
+const home=$('home'),view=$('view'),track=$('track'),bar=$('bar'),ttl=$('ttl'),back=$('back'),prev=$('prev'),next=$('next'),cnt=$('cnt'),lb=$('lb'),lbi=$('lbi');
+let cur=null,idx=0;
+const store={get(k){try{return JSON.parse(localStorage.getItem('ts15:'+k))}catch(e){return null}},set(k,v){try{localStorage.setItem('ts15:'+k,JSON.stringify(v))}catch(e){}}};
+
+$('list').innerHTML=C.map((c,i)=>'<button class="ch" data-id="'+c.id+'"><img src="img/'+c.steps[Math.min(1,c.steps.length-1)][2]+'.jpg" alt="" loading="lazy"><span><span class="n">'+(i+1)+'章・'+c.steps.length+'手順</span><b>'+c.t+'</b><small>'+c.s+'</small></span><span class="go">›</span></button>').join('');
+$('list').addEventListener('click',e=>{const b=e.target.closest('.ch');if(b)location.hash=b.dataset.id});
+
+function open(c){
+  cur=c;ttl.textContent=C.indexOf(c)+1+'. '+c.t;back.hidden=false;home.style.display='none';view.classList.add('on');
+  track.innerHTML=c.steps.map((s,i)=>'<article class="step"><div class="in"><button class="ph" data-src="img/'+s[2]+'.jpg?v=2" aria-label="写真を拡大"><img src="img/'+s[2]+'.jpg?v=2" alt="'+s[0]+'の画面" '+(i>1?'loading="lazy"':'')+'></button><p class="k">手順 '+(i+1)+' / '+c.steps.length+'</p><h2>'+s[0]+'</h2><p>'+s[1]+'</p>'+(s[3]?'<div class="note'+(s[4]==='tip'?' tip':'')+'">'+s[3]+'</div>':'')+'</div></article>').join('');
+  bar.innerHTML=c.steps.map(()=>'<i></i>').join('');
+  const saved=(store.get('pos')||{})[c.id]||0;
+  idx=Math.min(saved,c.steps.length-1);
+  requestAnimationFrame(()=>{track.scrollLeft=idx*track.clientWidth;upd()});
+  window.scrollTo(0,0);
+}
+function close(){cur=null;ttl.textContent='TS15取説くん';back.hidden=true;view.classList.remove('on');home.style.display='';track.innerHTML=''}
+function upd(){
+  if(!cur)return;const n=cur.steps.length;
+  cnt.textContent=(idx+1)+' / '+n;prev.disabled=idx===0;
+  next.textContent=idx===n-1?'目次へ':'次へ ›';
+  [...bar.children].forEach((b,i)=>b.classList.toggle('d',i<=idx));
+  const p=store.get('pos')||{};p[cur.id]=idx;store.set('pos',p);
+}
+function go(i){if(!cur)return;idx=Math.max(0,Math.min(cur.steps.length-1,i));track.children[idx].scrollIntoView({behavior:'smooth',block:'nearest',inline:'start'});upd()}
+let t;track.addEventListener('scroll',()=>{clearTimeout(t);t=setTimeout(()=>{const i=Math.round(track.scrollLeft/track.clientWidth);if(i!==idx){idx=i;upd()}},80)});
+prev.addEventListener('click',()=>go(idx-1));
+next.addEventListener('click',()=>{if(cur&&idx===cur.steps.length-1){const p=store.get('pos')||{};p[cur.id]=0;store.set('pos',p);location.hash='';close()}else go(idx+1)});
+back.addEventListener('click',()=>{location.hash='';close()});
+document.addEventListener('keydown',e=>{if(lb.classList.contains('on')){if(e.key==='Escape')lb.classList.remove('on');return}if(!cur)return;if(e.key==='ArrowRight'){go(idx+1);e.preventDefault()}if(e.key==='ArrowLeft'){go(idx-1);e.preventDefault()}});
+track.addEventListener('click',e=>{const b=e.target.closest('.ph');if(b){lbi.src=b.dataset.src;lb.classList.add('on');lb.scrollTo(lb.scrollWidth/4,0)}});
+$('lbx').addEventListener('click',()=>lb.classList.remove('on'));
+function route(){const h=location.hash.slice(1);const c=C.find(x=>x.id===h);if(c){if(cur!==c)open(c)}else if(cur)close()}
+window.addEventListener('hashchange',route);
+window.addEventListener('resize',()=>{if(cur)track.scrollLeft=idx*track.clientWidth});
+route();
+if('serviceWorker' in navigator&&location.protocol==='https:'){try{navigator.serviceWorker.register('sw.js').catch(()=>{})}catch(e){}}
+}
+</script>
+</body>
+</html>
